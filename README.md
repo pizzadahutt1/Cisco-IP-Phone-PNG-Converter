@@ -22,31 +22,22 @@ The files must still be deployed and configured on the phone system; this tool d
 ## On your router
 
 Update your LIST.XML file (should be in flash:Desktops/320x212x12 and flash:Desktops/320x212x16)
+1. Host it on your router -> router#conf t -> router (config)#tftp-server flash:Desktops/320x212x12/LIST.XML
+2. transfer it to your PC -> either host a tftp server on your PC and use copy tftp: on the router or use a tftp client and download it from your router
+3. Edit it as shown below (if not using the xml updater from the website)
 
-    -Host it on your router
+    Add an entry under the <CiscoIPPhoneImageList> tag like so:
+    <ImageItem Image="TFTP:Desktops/320x212x12/<thumbnailfilename>.png"
+    URL="TFTP:Desktops/320x212x12/<backgroundfilename>.png"/>
 
-        -router#conf t -> router (config)#tftp-server flash:Desktops/320x212x12/LIST.XML
-    -transfer it to your PC 
+4. Copy it back over to your router
 
-        -either host a tftp server on your PC and use copy tftp: on the router or use a tftp client and download it from your router
+5. Copy the images over to your router -> easiest to use tftp, send them to whatever you put in LIST.XML
 
-    -Edit it as shown below (if not using the xml updater from the website)
+6. Host them on your router's tftp server -> router#conf t -> router (config)#tftp-server flash:<path to file, whatever you put in LIST.XML>/<backgroundfilename>.png **remember to do it for both the image and thumbnail**
 
-        -Add an entry under the <CiscoIPPhoneImageList> tag like so:
-        <ImageItem Image="TFTP:Desktops/320x212x12/<thumbnailfilename>.png"
-        URL="TFTP:Desktops/320x212x12/<backgroundfilename>.png"/>
-        
-    -Copy it back over to your router
-
-Copy the images over to your router 
-    -easiest to use tftp, send them to whatever you put in LIST.XML
-
-Host them on your router's tftp server
-    -router#conf t -> router (config)#tftp-server flash:<path to file, whatever you put in LIST.XML>/<backgroundfilename>.png 
-    -remember to do it for both the image and thumbnail
-
-The phones should pick them up without even having to restart them, just go to settings->user preferences->background images
-    -if your background isn't there, try restarting the phone (unplug and replug), if that doesn't work, check your filenames and paths are correct in LIST.XML and everything. 
+7. The phones should pick them up without even having to restart them, just go to settings->user preferences->background images
+8. if your background isn't there, try restarting the phone (unplug and replug), if that doesn't work, check your filenames and paths are correct in LIST.XML and everything. 
 
 
 ## Tests
