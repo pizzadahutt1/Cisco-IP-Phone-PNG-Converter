@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Phone Background Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="image-processing.js" defer></script>
+  <script src="phone-list.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <header>
+      <p class="eyebrow">CISCO 7965 / 7945</p>
+      <h1>Phone Background Studio</h1>
+      <p class="intro">Turn an image into a background and matching thumbnail for your Cisco IP phone.</p>
+    </header>
+
+    <section class="workspace" aria-label="Image converter">
+      <div class="editor">
+        <div class="section-heading">
+          <div>
+            <p class="step">01 / COMPOSE</p>
+            <h2>Make it yours</h2>
+          </div>
+          <label class="upload button secondary">Choose image
+            <input id="image-file" type="file" accept="image/*,.bmp">
+          </label>
+        </div>
+        <div id="preview-container" class="preview-container">
+          <div id="empty-state" class="empty-state">
+            <span class="image-icon" aria-hidden="true">▧</span>
+            <strong>Start with an image</strong>
+            <span>Choose a file or drop it here</span>
+            <small>PNG, JPG, BMP and other browser-supported formats</small>
+          </div>
+          <canvas id="preview" width="640" height="424" hidden tabindex="0"
+            aria-label="Crop preview. Drag the image or use arrow keys to reposition it."></canvas>
+        </div>
+        <div class="editor-footer">
+          <span id="image-name">No image selected</span>
+          <span>DRAG TO REPOSITION <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="controls">
+          <div class="zoom-heading">
+            <label for="zoom">Zoom</label>
+            <output id="zoom-value" for="zoom">1.00×</output>
+          </div>
+          <input id="zoom" type="range" min="1" max="4" step="0.01" value="1" disabled>
+          <p>Drag the image or use the arrow keys on the preview to adjust your crop.</p>
+        </div>
+      </div>
+
+      <aside class="export-panel">
+        <p class="step">02 / EXPORT</p>
+        <h2>Ready for your phone.</h2>
+        <p class="panel-copy">Your crop is used for both images, so the thumbnail always matches.</p>
+
+        <div class="spec-list">
+          <div class="spec">
+            <span class="spec-icon" aria-hidden="true">▣</span>
+            <div><strong>Background</strong><span>320 × 212 px · PNG</span></div>
+          </div>
+          <div class="spec">
+            <span class="spec-icon small-icon" aria-hidden="true">▣</span>
+            <div><strong>Thumbnail</strong><span>80 × 53 px · PNG</span></div>
+          </div>
+        </div>
+        <button id="download-both" class="button primary" disabled>Download both PNGs <span aria-hidden="true">↓</span></button>
+        <button id="download-background" class="button secondary download-secondary" disabled>Download background <span aria-hidden="true">↓</span></button>
+        <button id="download-thumbnail" class="button secondary download-secondary" disabled>Download thumbnail <span aria-hidden="true">↓</span></button>
+        <p class="note"><strong>Made for the display.</strong> Exports are 24-bit RGB PNGs with colors reduced to RGB565. Transparent areas are filled black.</p>
+
+        <div class="list-tool">
+          <p class="step">03 / PHONE LIST</p>
+          <label class="upload button secondary">Choose List.xml
+            <input id="list-file" type="file" accept=".xml,text/xml">
+          </label>
+          <p id="list-name">No list selected</p>
+          <label for="list-folder">Image folder on the TFTP server</label>
+          <input id="list-folder" type="text" value="Desktops/320x212x16" spellcheck="false">
+          <p>7965 phones read from the 320x212x16 folder.</p>
+          <button id="download-list" class="button secondary" disabled>Download updated List.xml <span aria-hidden="true">↓</span></button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </aside>
+    </section>
+    <footer>PROCESSED LOCALLY IN YOUR BROWSER <span aria-hidden="true">✦</span> YOUR IMAGES STAY WITH YOU</footer>
+  </main>
+</body>
+</html>
