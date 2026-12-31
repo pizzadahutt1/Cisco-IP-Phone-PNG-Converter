@@ -25,7 +25,6 @@ Update your LIST.XML file (should be in flash:Desktops/320x212x12 and flash:Desk
 1. Host it on your router -> router#conf t -> router (config)#tftp-server flash:Desktops/320x212x12/LIST.XML
 2. transfer it to your PC -> either host a tftp server on your PC and use copy tftp: on the router or use a tftp client and download it from your router
 3. Edit it as shown below (if not using the xml updater from the website)
-
     Add an entry under the <CiscoIPPhoneImageList> tag like so:
     <ImageItem Image="TFTP:Desktops/320x212x12/<thumbnailfilename>.png"
     URL="TFTP:Desktops/320x212x12/<backgroundfilename>.png"/>
